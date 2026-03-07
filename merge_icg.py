@@ -90,21 +90,21 @@ def merge_icg(design):
             icg_group[victim_icg_name] = [None, None]
 
     print(f"\n{'/'*30} Results {'/'*30}\n")
-    print(f"{'icg':<35}  input  output\n{"="*50}")
+    print(f"{'icg':<35}  input  output\n{'='*50}")
     for icg, signals in icg_group.items():
         print(f"{icg:<40} {', '.join(map(str, signals))}")
 
     print()
 
-    print(f"{'dff':<35}     input\n{"="*50}")
+    print(f"{'dff':<35}     input\n{'='*50}")
     for dff, signals in dff_group.items():
         print(f"{dff:<40} {', '.join(map(str, signals))}")
 
-    # write back to json
-    # with open("demo_icg_merge.json", "w") as f:
-    #     json.dump(design, f, indent=1)
-
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        print("Usage: python merge_icg.py <design.json>")
+        sys.exit(1)
+
     with open(sys.argv[1]) as f:
         design = json.load(f)
         merge_icg(design)
