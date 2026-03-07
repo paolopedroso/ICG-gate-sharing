@@ -22,6 +22,3 @@ Motivation: opt_merge and opt_share cannot preform merging on library cells.
 
 ![After ICG Cell Merge](docs/after_merge.png)
 
-### After Merge with Cluster = 2
-
-![After ICG Cell Merge Clustered](docs/dual_cluster.png)
